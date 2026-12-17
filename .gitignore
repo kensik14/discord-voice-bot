@@ -1,0 +1,25 @@
+# Зависимости и сборка
+node_modules/
+dist/
+coverage/
+
+# Секреты — НИКОГДА не коммитить
+.env
+.env.*
+!.env.example
+
+# Логи и кэш
+*.log
+npm-debug.log*
+.cache/
+.cache_tts/
+
+# Локальный запуск (свои пути)
+start.bat
+start-local.bat
+
+# Система и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

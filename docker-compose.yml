@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    container_name: discord-voice-ai-bot
+    env_file: .env
+    restart: unless-stopped
+    # Регистрация команд (один раз): docker compose run --rm bot node dist/register-commands.js
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Если LLM — локальная Ollama на хосте, раскомментируйте и укажите
+    # LLM_BASE_URL=http://host.docker.internal:11434/v1
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"

@@ -1,0 +1,52 @@
+{
+  "name": "discord-voice-ai-bot",
+  "version": "1.0.0",
+  "description": "Discord-бот для голосового общения: STT → LLM → TTS с подключаемыми провайдерами",
+  "license": "MIT",
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "voice",
+    "ai",
+    "stt",
+    "tts",
+    "llm",
+    "openai",
+    "whisper",
+    "elevenlabs"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "register": "node dist/register-commands.js",
+    "register:dev": "tsx src/register-commands.ts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "doctor": "node dist/doctor.js",
+    "doctor:dev": "tsx src/doctor.ts"
+  },
+  "optionalDependencies": {
+    "@discordjs/opus": "^0.11.0",
+    "ffmpeg-static": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.28.1",
+    "dotenv": "^17.4.2",
+    "libsodium-wrappers": "^0.8.4",
+    "opusscript": "^0.0.8",
+    "prism-media": "^1.3.5",
+    "zod": "^4.6.7"
+  }
+}
